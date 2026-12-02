@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- RENAME: the app name and URL are written out in this block because search engines and
+       link previews don't run JavaScript. Keep it in step with config.js (README: "Rename the app"). -->
+  <title>MicroMate: Know what you're missing</title>
+  <meta name="description" content="MicroMate tracks the vitamins and minerals in what you eat against Australia's nutrient targets, then suggests real foods to fill the gaps. Register your interest.">
+  <link rel="canonical" href="https://example.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MicroMate">
+  <meta property="og:title" content="MicroMate: Know what you're missing, before it goes missing">
+  <meta property="og:description" content="Snap, describe or scan your meals. See your week's vitamins and minerals. Get real foods to fill the gaps. Register your interest.">
+  <meta property="og:url" content="https://example.github.io/">
+  <meta property="og:image" content="https://example.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MicroMate logo with the line: Know what you're missing, before it goes missing.">
+  <meta property="og:locale" content="en_AU">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /RENAME -->
+
+  <meta name="theme-color" content="#0B1C24">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+
+  <!--
+    Analytics (optional). Paste ONE privacy-friendly provider's snippet here, then add a line
+    about it to the privacy note in the footer. For example, Cloudflare Web Analytics (free, no cookies):
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN"}'></script>
+  -->
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-barcode" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></symbol>
+    <symbol id="i-week" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 10h18M8 3v4M16 3v4"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 15 2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 12h6"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 21c0-4 3-7 7-7s7 3 7 7"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 10a4 4 0 0 1 8 0M12 10l1.5-2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4v16h16M8 15l3-4 3 2 5-6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/favicon.svg" width="40" height="32" alt="">
+        <span class="brand-name" data-site-name>MicroMate</span>
+      </a>
+      <a class="btn btn-sm" href="#join">Register interest</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Coming soon to iPhone and Android</p>
+          <h1>Know what you're <em>missing</em>, before it goes missing.</h1>
+          <p class="lede"><span data-site-name>MicroMate</span> tracks the vitamins and minerals in what you eat, checks your week against Australia's nutrient targets, and suggests real foods to fill the gaps.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lg" href="#join">Register your interest</a>
+            <a class="link-arrow" href="#how">How it works</a>
+          </div>
+          <ul class="hero-points">
+            <li>Food first, not pills</li>
+            <li>Built on Australian (NHMRC) targets</li>
+            <li>Free version planned</li>
+          </ul>
+        </div>
+
+        <!-- Phone mock-up of the app's "This week" view -->
+        <div class="hero-phone" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <p class="ps-title">This week</p>
+              <p class="ps-sub">7-day average vs your targets</p>
+              <ul class="ps-rows">
+                <li><span>Iron</span><span class="tag tag-low">Below target</span><span class="bar"><i style="width:58%"></i></span></li>
+                <li><span>Calcium</span><span class="tag tag-ok">On target</span><span class="bar ok"><i style="width:100%"></i></span></li>
+                <li><span>Magnesium</span><span class="tag tag-low">Below target</span><span class="bar"><i style="width:66%"></i></span></li>
+                <li><span>Vitamin C</span><span class="tag tag-ok">On target</span><span class="bar ok"><i style="width:100%"></i></span></li>
+                <li><span>Folate</span><span class="tag tag-ok">On target</span><span class="bar ok"><i style="width:100%"></i></span></li>
+                <li><span>Omega-3</span><span class="tag tag-low">Below target</span><span class="bar"><i style="width:41%"></i></span></li>
+              </ul>
+              <div class="ps-card">
+                <p class="ps-card-k">A food for your week</p>
+                <p class="ps-card-v">Lentils, 1 cup cooked</p>
+                <p class="ps-card-s">Helps with iron and magnesium</p>
+                <div class="ps-card-btns"><span>Add to log</span><span>Not for me</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-chip chip-a"><svg><use href="#i-camera"/></svg>Snap a meal</div>
+          <div class="float-chip chip-b"><svg><use href="#i-barcode"/></svg>Scan a barcode</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section class="band">
+      <div class="container narrow center">
+        <h2 class="section-title">Calories get all the attention.</h2>
+        <p class="big">Most apps count calories and macros. But iron, calcium, magnesium, zinc, omega-3 and the rest quietly matter too, and it's easy to come up short without noticing. <span data-site-name>MicroMate</span> shows you which ones, and what to eat about it.</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="container">
+        <p class="eyebrow center">How it works</p>
+        <h2 class="section-title center">Three steps. No spreadsheets.</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">1</span>
+            <h3>Log it your way</h3>
+            <p>Snap a photo of your plate, describe it in a sentence ("chicken stir-fry with rice"), or scan a barcode. Check the foods and amounts, then save.</p>
+            <div class="step-icons"><svg><use href="#i-camera"/></svg><svg><use href="#i-chat"/></svg><svg><use href="#i-barcode"/></svg></div>
+          </li>
+          <li class="step">
+            <span class="step-n">2</span>
+            <h3>See your week</h3>
+            <p>Your 7-day average for each vitamin and mineral, against the target for your age, sex and life stage. Below target or on target, at a glance.</p>
+            <div class="step-icons"><svg><use href="#i-week"/></svg><svg><use href="#i-chart"/></svg></div>
+          </li>
+          <li class="step">
+            <span class="step-n">3</span>
+            <h3>Fill the gaps with food</h3>
+            <p>Get real food ideas that cover what you're short on. Add one to your log in a tap, or say "Not for me" and it won't come back.</p>
+            <div class="step-icons"><svg><use href="#i-leaf"/></svg></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt">
+      <div class="container">
+        <p class="eyebrow center">Made for real life</p>
+        <h2 class="section-title center">Fits the way you eat</h2>
+        <div class="features">
+          <article class="feature">
+            <svg class="feature-icon"><use href="#i-shield"/></svg>
+            <h3>Foods you leave out</h3>
+            <p>Allergies, vegetarian, vegan, halal or kosher: suggestions skip what you don't eat.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon"><use href="#i-chart"/></svg>
+            <h3>Common gaps for people like you</h3>
+            <p>Start by watching the nutrients people your age and stage most often miss, or pin your own.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon"><use href="#i-baby"/></svg>
+            <h3>Pregnant or breastfeeding</h3>
+            <p>Your targets change with you. Food suggestions switch off, so it's tracking only. Your doctor or midwife leads.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon"><use href="#i-scale"/></svg>
+            <h3>Weight goals, gently</h3>
+            <p>A steady pace and a weekly check-in that suggests a small change, which you can accept in one tap.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon"><use href="#i-barcode"/></svg>
+            <h3>Packaged foods too</h3>
+            <p>Scan a barcode once and it's saved. Not in the database? Photograph the packet or type it from the label.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature-icon"><use href="#i-week"/></svg>
+            <h3>Life happens</h3>
+            <p>Missed logging a day? Leave it out so it doesn't drag your weekly averages down.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-up -->
+    <section class="section signup" id="join">
+      <div class="container signup-grid">
+        <div class="signup-copy">
+          <p class="eyebrow">Register your interest</p>
+          <h2 class="section-title">Be first to try <span data-site-name>MicroMate</span></h2>
+          <p>Leave your email and we'll let you know when it's ready. Early sign-ups get first dibs on the test version, and what you tell us here shapes what we build first.</p>
+          <ul class="ticks">
+            <li>One email when it launches, plus the odd update</li>
+            <li>A chance to test it before anyone else</li>
+            <li>No spam. Unsubscribe any time.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <form id="waitlist-form" class="form" method="post" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label class="label" for="first_name">First name <span class="opt">(optional)</span></label>
+                <input class="input" id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="60">
+              </div>
+              <div class="field">
+                <label class="label" for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-error">
+                <p class="field-error" id="email-error"></p>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend class="label">What would you like help with? <span class="opt">(pick any)</span></legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="goals" value="Energy and iron"><span>Energy &amp; iron</span></label>
+                <label class="chip"><input type="checkbox" name="goals" value="Bones and calcium"><span>Bones &amp; calcium</span></label>
+                <label class="chip"><input type="checkbox" name="goals" value="Sport and cramps"><span>Sport &amp; cramps</span></label>
+                <label class="chip"><input type="checkbox" name="goals" value="Plant-based eating"><span>Plant-based eating</span></label>
+                <label class="chip"><input type="checkbox" name="goals" value="Pregnancy or breastfeeding"><span>Pregnancy or breastfeeding</span></label>
+                <label class="chip"><input type="checkbox" name="goals" value="Weight goals"><span>Weight goals</span></label>
+                <label class="chip"><input type="checkbox" name="goals" value="Just eating better"><span>Just eating better</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <fieldset class="field">
+                <legend class="label">Your phone</legend>
+                <div class="chips">
+                  <label class="chip chip-radio"><input type="radio" name="device" value="iPhone"><span>iPhone</span></label>
+                  <label class="chip chip-radio"><input type="radio" name="device" value="Android"><span>Android</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field">
+                <legend class="label">Keen to test it early?</legend>
+                <div class="chips">
+                  <label class="chip chip-radio"><input type="radio" name="beta" value="Yes"><span>Yes</span></label>
+                  <label class="chip chip-radio"><input type="radio" name="beta" value="Maybe"><span>Maybe</span></label>
+                  <label class="chip chip-radio"><input type="radio" name="beta" value="No"><span>No</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="field">
+              <label class="check">
+                <input type="checkbox" id="adult" name="adult" value="yes" required aria-describedby="adult-error">
+                <span>I'm 18 or over</span>
+              </label>
+              <p class="field-error" id="adult-error"></p>
+            </div>
+
+            <!-- Spam trap: people never see this field; bots fill it in. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="form_loaded_at">
+            <input type="hidden" name="utm_source">
+            <input type="hidden" name="utm_medium">
+            <input type="hidden" name="utm_campaign">
+            <input type="hidden" name="referrer">
+
+            <div class="form-alert" id="form-alert" role="alert"></div>
+            <button class="btn btn-lg btn-block" type="submit" id="submit-btn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Register my interest</span>
+            </button>
+            <p class="consent">By registering, you agree to get emails about <span data-site-name>MicroMate</span>. Unsubscribe any time.</p>
+            <noscript><p class="form-alert">This form needs JavaScript turned on. You can also register by emailing us (address below).</p></noscript>
+          </form>
+
+          <div class="success" id="signup-success" hidden>
+            <svg class="success-badge" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#2EC4B6"/>
+              <path fill="none" stroke="#0B1C24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M20 33l8 8 16-17"/>
+            </svg>
+            <h3 id="success-title" tabindex="-1">You're on the list</h3>
+            <p><span id="success-greeting">Thanks.</span> We'll email you when <span data-site-name>MicroMate</span> is ready.</p>
+            <p class="success-ask">Know someone who'd find it useful? Send it their way.</p>
+            <button class="btn" type="button" id="share-btn"><svg class="btn-icon" aria-hidden="true"><use href="#i-share"/></svg>Share with a friend</button>
+            <div class="share-fallback" id="share-fallback" hidden>
+              <label class="label" for="share-url">Copy this link</label>
+              <input class="input" id="share-url" type="text" readonly>
+            </div>
+            <p class="share-status" id="share-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt">
+      <div class="container narrow">
+        <h2 class="section-title center">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>When is it out?</summary>
+            <p>We're putting the finishing touches on it now. A small test group goes first, then everyone on the list hears as soon as it's in the App Store and Google Play.</p>
+          </details>
+          <details>
+            <summary>Will it be free?</summary>
+            <p>Yes, there'll be a free version, with a daily limit on photo and description logging. Extras will come with a paid upgrade; we'll share prices before launch.</p>
+          </details>
+          <details>
+            <summary>Where do the targets come from?</summary>
+            <p>From the Nutrient Reference Values for Australia and New Zealand, published by the NHMRC. Food values come from Australian food composition data.</p>
+          </details>
+          <details>
+            <summary>Is this medical advice?</summary>
+            <p>No. <span data-site-name>MicroMate</span> is general information about what you eat. It doesn't diagnose anything. If you're worried about your health, or feeling unusually tired, see your doctor.</p>
+          </details>
+          <details>
+            <summary>Who is it for?</summary>
+            <p>Adults (18+) who want to eat a bit better without obsessing over every gram. It's built for Australia first.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/favicon.svg" width="40" height="32" alt="">
+          <span class="brand-name" data-site-name>MicroMate</span>
+        </a>
+        <p>Know what you're missing, before it goes missing.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Privacy</h2>
+        <p>We only collect what you give us here: your email, plus your name, interests, phone type and testing interest if you add them, and how you found us (like the link you clicked). We use it only to send you <span data-site-name>MicroMate</span> updates and invite testers. We never sell it. To be removed, email <a data-contact-email href="mailto:hello@example.com">hello@example.com</a>.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Health note</h2>
+        <p><span data-site-name>MicroMate</span> gives general information, not medical advice. Talk to your doctor before making big changes to your diet, especially if you're pregnant or have a health condition.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-base">
+        <p>© <span data-year>2026</span> <span data-site-name>MicroMate</span></p>
+        <p>Contact: <a data-contact-email href="mailto:hello@example.com">hello@example.com</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
