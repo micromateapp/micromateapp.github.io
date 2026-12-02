@@ -12,4 +12,4 @@ const CONTACT_EMAIL = "micromate.app@gmail.com";
 const SITE_URL = "https://micromate.app/";
 
 // Your Google Apps Script web app URL (ends in /exec). See README → "Connect the Google Sheet".
-const APPS_SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzYqltBmirlps0VQ6dDwPs7jH7t214vV3SE2NHm5ZCVbPRXFSWUvtSMfrqk5u0YEpptWg/exec";
