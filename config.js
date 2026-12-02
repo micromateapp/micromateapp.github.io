@@ -5,10 +5,11 @@
 const SITE_NAME = "MicroMate";
 
 // Shown in the footer and the privacy note.
-const CONTACT_EMAIL = "hello@example.com";
+const CONTACT_EMAIL = "micromate.app@gmail.com";
 
-// The live address of the site (used for the share button and link previews; keep the trailing slash).
-const SITE_URL = "https://example.github.io/";
+// The site's final address (keep the trailing slash). The share button uses it once the page is
+// served from here; until then it shares whatever address the page is open at (e.g. github.io).
+const SITE_URL = "https://micromate.app/";
 
 // Your Google Apps Script web app URL (ends in /exec). See README → "Connect the Google Sheet".
 const APPS_SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";

@@ -75,7 +75,7 @@
       const link = document.createElement("a");
       link.href = "mailto:" + EMAIL;
       link.textContent = EMAIL;
-      parts.push(" You can also email ", link, " to register.");
+      parts.push(" You can also email ", link, " to sign up.");
     }
     alertBox.replaceChildren(...parts);
   }
@@ -86,7 +86,7 @@
     submitBtn.classList.toggle("is-loading", on);
     if (on) submitBtn.setAttribute("aria-disabled", "true");
     else submitBtn.removeAttribute("aria-disabled");
-    submitLabel.textContent = on ? "Sending…" : "Register my interest";
+    submitLabel.textContent = on ? "Sending…" : "Get early access";
   }
 
   function buildPayload() {
@@ -167,7 +167,7 @@
         setError(emailInput, "That email doesn't look right. Check for typos.");
         emailInput.focus();
       } else if (result && result.error === "too_fast") {
-        showAlert("That was quick! Wait a couple of seconds, then press Register again.");
+        showAlert("That was quick! Wait a couple of seconds, then press the button again.");
       } else {
         throw new Error((result && result.error) || "Unexpected reply");
       }
@@ -187,7 +187,10 @@
   const shareInput = document.getElementById("share-url");
 
   shareBtn.addEventListener("click", async () => {
-    const base = /^https?:\/\//.test(HOME) ? HOME : location.origin + location.pathname;
+    // Share the address the page is open at (github.io before the domain is live), unless it's a local preview
+    const here = location.origin + location.pathname;
+    const local = !/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname);
+    const base = local && /^https?:\/\//.test(HOME) ? HOME : here;
     const url = base + "?utm_source=share&utm_medium=referral";
     const data = { title: NAME, text: "MicroMate shows which vitamins and minerals you're short on, and real foods to fix it. Thought you'd like it.", url };
 
