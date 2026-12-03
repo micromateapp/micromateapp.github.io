@@ -172,13 +172,7 @@
                     <!-- Describe -->
                     <div class="v-describe"><p class="typed" id="typed"></p></div>
                     <!-- Scan -->
-                    <svg class="v-scan" viewBox="0 0 240 170" aria-hidden="true">
-                      <rect width="240" height="170" fill="#1C2024"/>
-                      <rect x="62" y="30" width="116" height="110" rx="10" fill="#F3F1EA"/>
-                      <rect x="62" y="30" width="116" height="34" rx="10" fill="#2F7FC4"/><rect x="62" y="54" width="116" height="10" fill="#2F7FC4"/>
-                      <text x="120" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="#fff">GREEK YOGHURT</text>
-                      <g fill="#111"><rect x="84" y="82" width="3" height="40"/><rect x="90" y="82" width="2" height="40"/><rect x="95" y="82" width="4" height="40"/><rect x="102" y="82" width="2" height="40"/><rect x="107" y="82" width="3" height="40"/><rect x="113" y="82" width="5" height="40"/><rect x="121" y="82" width="2" height="40"/><rect x="126" y="82" width="3" height="40"/><rect x="132" y="82" width="2" height="40"/><rect x="137" y="82" width="4" height="40"/><rect x="144" y="82" width="2" height="40"/><rect x="149" y="82" width="3" height="40"/><rect x="155" y="82" width="2" height="40"/></g>
-                    </svg>
+                    <img class="v-scan" src="assets/scan.svg" alt="">
                     <div class="scanline" aria-hidden="true"></div>
                     <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                   </div>
@@ -248,12 +242,32 @@
             <p>Photo your plate. We find the foods and guess the amounts. You check.</p>
           </article>
           <article class="way tilt reveal" style="--delay:.1s">
-            <div class="way-art art-say" aria-hidden="true"><p class="say-bubble"><span class="say-type">2 eggs on toast, flat white</span></p></div>
+            <div class="way-art art-say" aria-hidden="true">
+              <div class="chat">
+                <div class="msg me"><span class="say-type">2 eggs on toast + a flat white</span></div>
+                <div class="msg bot">
+                  <p class="bot-h"><svg viewBox="0 0 1024 1024"><use href="#logo"/></svg>Found 3 foods</p>
+                  <ul><li style="--i:0">Poached eggs <b>2</b></li><li style="--i:1">Sourdough toast <b>2 slices</b></li><li style="--i:2">Flat white <b>1 cup</b></li></ul>
+                  <p class="bot-f">Added to breakfast ✓</p>
+                </div>
+              </div>
+              <div class="composer"><span>Describe what you ate…</span><i></i></div>
+            </div>
             <h3>Say</h3>
             <p>Type it like a text. That's it.</p>
           </article>
           <article class="way tilt reveal" style="--delay:.2s">
-            <div class="way-art art-scan" aria-hidden="true"><div class="bars"></div><div class="laser"></div></div>
+            <div class="way-art art-scan" aria-hidden="true">
+              <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+                <image href="assets/scan.svg" width="600" height="420"/>
+                <rect class="dim" width="600" height="420"/>
+                <g class="finder" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+                  <path d="M238 274 v-20 h20"/><path d="M354 254 h20 v20"/><path d="M374 326 v20 h-20"/><path d="M258 346 h-20 v-20"/>
+                </g>
+                <rect class="laser" x="244" y="298" width="124" height="3" rx="1.5"/>
+                <g class="hit"><rect x="206" y="356" width="200" height="34" rx="17"/><text x="306" y="378" text-anchor="middle">✓ Greek yoghurt · 170 g</text></g>
+              </svg>
+            </div>
             <h3>Scan</h3>
             <p>Barcodes for packaged foods. Saved after the first scan.</p>
           </article>
