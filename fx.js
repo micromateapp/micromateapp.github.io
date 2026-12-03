@@ -109,6 +109,24 @@
     io.observe(tiles);
   }
 
+  // Macro dial: tick marks around the edge
+  const ticks = $(".rings .ticks");
+  if (ticks) {
+    const ns = "http://www.w3.org/2000/svg";
+    for (let i = 0; i < 72; i++) {
+      const major = i % 6 === 0;
+      const a = (i / 72) * Math.PI * 2;
+      const r1 = major ? 125 : 128, r2 = 133;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", (150 + Math.sin(a) * r1).toFixed(2));
+      line.setAttribute("y1", (150 - Math.cos(a) * r1).toFixed(2));
+      line.setAttribute("x2", (150 + Math.sin(a) * r2).toFixed(2));
+      line.setAttribute("y2", (150 - Math.cos(a) * r2).toFixed(2));
+      if (major) line.setAttribute("class", "major");
+      ticks.appendChild(line);
+    }
+  }
+
   // Macro rings: count the numbers up when they appear
   const macroViz = $(".macro-viz");
   if (macroViz) onShow.set(macroViz, () => $$(".count", macroViz).forEach((el) => countUp(el, Number(el.dataset.to), 1800)));
@@ -138,8 +156,8 @@
 
   const FLOWS = {
     photo: {
-      status: "Found 3 foods",
-      foods: [["Salmon fillet", "120 g"], ["Brown rice", "1 cup"], ["Baby spinach", "1 cup"]],
+      status: "Found 4 foods",
+      foods: [["Salmon fillet", "120 g"], ["Brown rice", "1 cup"], ["Broccoli", "1 cup"], ["Avocado", "¼"]],
       add: { nutrients: { "Omega-3": 54, Magnesium: 19, Iron: 8, Potassium: 12 }, energy: 2200, protein: 36, fat: 18, carbs: 50 },
       toast: "Saved · Omega-3 now on target",
     },

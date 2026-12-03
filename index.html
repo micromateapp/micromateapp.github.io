@@ -168,18 +168,7 @@
                 <div class="log-run" id="log-run" hidden>
                   <div class="viewer" id="viewer">
                     <!-- Photo: a plate -->
-                    <svg class="v-photo" viewBox="0 0 240 170" aria-hidden="true">
-                      <defs><radialGradient id="plate" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#F4F4F2"/><stop offset=".8" stop-color="#DADBD8"/><stop offset="1" stop-color="#BFC1BE"/></radialGradient></defs>
-                      <rect width="240" height="170" fill="#3A2A20"/>
-                      <path d="M0 120 240 100v70H0z" fill="#2E2119"/>
-                      <ellipse cx="120" cy="88" rx="92" ry="66" fill="url(#plate)"/>
-                      <ellipse cx="120" cy="88" rx="70" ry="49" fill="#ECEDEA"/>
-                      <g class="food">
-                        <ellipse cx="92" cy="98" rx="34" ry="22" fill="#F1E9D6"/><g fill="#E3D6BA"><circle cx="80" cy="96" r="3"/><circle cx="95" cy="104" r="3"/><circle cx="102" cy="92" r="3"/><circle cx="86" cy="106" r="2.5"/></g>
-                        <path d="M118 62c22-8 48 0 52 14 3 12-20 20-42 18-18-2-26-24-10-32z" fill="#F08A5D"/><path d="M128 66c10 4 18 14 22 24M138 63c8 5 14 13 18 22M147 63c6 4 10 10 13 17" stroke="#F6B08F" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        <g fill="#3F8F4A"><ellipse cx="140" cy="112" rx="14" ry="7" transform="rotate(-20 140 112)"/><ellipse cx="156" cy="104" rx="12" ry="6" transform="rotate(25 156 104)"/><ellipse cx="128" cy="118" rx="11" ry="6" transform="rotate(10 128 118)"/></g>
-                      </g>
-                    </svg>
+                    <img class="v-photo" src="assets/meal.svg" alt="">
                     <!-- Describe -->
                     <div class="v-describe"><p class="typed" id="typed"></p></div>
                     <!-- Scan -->
@@ -254,7 +243,7 @@
         <h2 class="section-title reveal">Snap it. Say it. Scan it.</h2>
         <div class="ways">
           <article class="way tilt reveal" style="--delay:0s">
-            <div class="way-art art-photo" aria-hidden="true"><div class="aperture"></div><div class="sweep"></div></div>
+            <div class="way-art art-photo" aria-hidden="true"><img src="assets/meal.svg" alt="" loading="lazy"><div class="aperture"></div><div class="sweep"></div><div class="tags"><span style="--t:.6s;left:56%;top:30%">Salmon · 120 g</span><span style="--t:1s;left:16%;top:62%">Brown rice · 1 cup</span><span style="--t:1.4s;left:55%;top:70%">Broccoli · 1 cup</span></div></div>
             <h3>Snap</h3>
             <p>Photo your plate. We find the foods and guess the amounts. You check.</p>
           </article>
@@ -292,17 +281,49 @@
     <section class="section" id="macros">
       <div class="container macro-grid">
         <div class="macro-viz reveal" aria-hidden="true">
-          <svg class="rings" viewBox="0 0 220 220">
-            <circle cx="110" cy="110" r="96" class="trk"/><circle cx="110" cy="110" r="96" class="rg r-energy" style="--p:.82"/>
-            <circle cx="110" cy="110" r="76" class="trk"/><circle cx="110" cy="110" r="76" class="rg r-protein" style="--p:.9"/>
-            <circle cx="110" cy="110" r="56" class="trk"/><circle cx="110" cy="110" r="56" class="rg r-fat" style="--p:.7"/>
-            <circle cx="110" cy="110" r="36" class="trk"/><circle cx="110" cy="110" r="36" class="rg r-carbs" style="--p:.76"/>
-          </svg>
+          <div class="dial">
+            <svg class="rings" viewBox="0 0 300 300">
+              <defs>
+                <linearGradient id="g-energy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FF0DA"/><stop offset="1" stop-color="#2E9F87"/></linearGradient>
+                <linearGradient id="g-protein" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2C6FF"/><stop offset="1" stop-color="#7A5CF0"/></linearGradient>
+                <linearGradient id="g-fat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB8D8"/><stop offset="1" stop-color="#D9488C"/></linearGradient>
+                <linearGradient id="g-carbs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5D6FF"/><stop offset="1" stop-color="#3F86E0"/></linearGradient>
+                <radialGradient id="g-disc" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#1C2023"/><stop offset="1" stop-color="#0E1012"/></radialGradient>
+                <filter id="ring-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+              </defs>
+              <circle cx="150" cy="150" r="146" fill="url(#g-disc)" stroke="#23272B"/>
+              <g class="ticks"></g>
+              <circle class="orbit" cx="150" cy="150" r="138" fill="none" stroke="#4FC7AE" stroke-width="2" stroke-linecap="round"/>
+              <g class="tracks" fill="none" stroke-width="14">
+                <circle cx="150" cy="150" r="112" stroke="#1A1D20"/><circle cx="150" cy="150" r="92" stroke="#1A1D20"/>
+                <circle cx="150" cy="150" r="72" stroke="#1A1D20"/><circle cx="150" cy="150" r="52" stroke="#1A1D20"/>
+              </g>
+              <g class="tracks-dash" fill="none" stroke="#2B3035" stroke-width="14" stroke-dasharray="1.5 5">
+                <circle cx="150" cy="150" r="112"/><circle cx="150" cy="150" r="92"/><circle cx="150" cy="150" r="72"/><circle cx="150" cy="150" r="52"/>
+              </g>
+              <g filter="url(#ring-glow)" opacity=".55">
+                <circle class="rg" cx="150" cy="150" r="112" stroke="#4FC7AE" style="--len:703.7;--p:.82" transform="rotate(-90 150 150)"/>
+                <circle class="rg" cx="150" cy="150" r="92" stroke="#A891FF" style="--len:578.1;--p:.9;--d:.15s" transform="rotate(-90 150 150)"/>
+                <circle class="rg" cx="150" cy="150" r="72" stroke="#F27BB3" style="--len:452.4;--p:.7;--d:.3s" transform="rotate(-90 150 150)"/>
+                <circle class="rg" cx="150" cy="150" r="52" stroke="#6AAEFF" style="--len:326.7;--p:.76;--d:.45s" transform="rotate(-90 150 150)"/>
+              </g>
+              <circle class="rg" cx="150" cy="150" r="112" stroke="url(#g-energy)" style="--len:703.7;--p:.82" transform="rotate(-90 150 150)"/>
+              <circle class="rg" cx="150" cy="150" r="92" stroke="url(#g-protein)" style="--len:578.1;--p:.9;--d:.15s" transform="rotate(-90 150 150)"/>
+              <circle class="rg" cx="150" cy="150" r="72" stroke="url(#g-fat)" style="--len:452.4;--p:.7;--d:.3s" transform="rotate(-90 150 150)"/>
+              <circle class="rg" cx="150" cy="150" r="52" stroke="url(#g-carbs)" style="--len:326.7;--p:.76;--d:.45s" transform="rotate(-90 150 150)"/>
+              <g class="cap" style="--p:.82"><circle cx="150" cy="38" r="9" fill="#2E9F87"/><circle cx="150" cy="38" r="3.4" fill="#fff"/></g>
+              <g class="cap" style="--p:.9;--d:.15s"><circle cx="150" cy="58" r="9" fill="#7A5CF0"/><circle cx="150" cy="58" r="3.4" fill="#fff"/></g>
+              <g class="cap" style="--p:.7;--d:.3s"><circle cx="150" cy="78" r="9" fill="#D9488C"/><circle cx="150" cy="78" r="3.4" fill="#fff"/></g>
+              <g class="cap" style="--p:.76;--d:.45s"><circle cx="150" cy="98" r="9" fill="#3F86E0"/><circle cx="150" cy="98" r="3.4" fill="#fff"/></g>
+              <text x="150" y="146" text-anchor="middle" class="dial-num"><tspan class="count" data-to="82">0</tspan>%</text>
+              <text x="150" y="166" text-anchor="middle" class="dial-lbl">OF TODAY</text>
+            </svg>
+          </div>
           <ul class="ring-key">
-            <li><i class="c-energy"></i>Energy <b class="count" data-to="7140">0</b> kJ</li>
-            <li><i class="c-protein"></i>Protein <b class="count" data-to="86">0</b> g</li>
-            <li><i class="c-fat"></i>Fat <b class="count" data-to="58">0</b> g</li>
-            <li><i class="c-carbs"></i>Carbs <b class="count" data-to="196">0</b> g</li>
+            <li style="--c:#4FC7AE;--p:.82"><i></i><span class="rk-name">Energy</span><span class="rk-val"><b class="count" data-to="7140">0</b> <small>/ 8,700 kJ</small></span><span class="rk-bar"><em></em></span></li>
+            <li style="--c:#A891FF;--p:.9"><i></i><span class="rk-name">Protein</span><span class="rk-val"><b class="count" data-to="86">0</b> <small>/ 96 g</small></span><span class="rk-bar"><em></em></span></li>
+            <li style="--c:#F27BB3;--p:.7"><i></i><span class="rk-name">Fat</span><span class="rk-val"><b class="count" data-to="58">0</b> <small>/ 83 g</small></span><span class="rk-bar"><em></em></span></li>
+            <li style="--c:#6AAEFF;--p:.76"><i></i><span class="rk-name">Carbs</span><span class="rk-val"><b class="count" data-to="196">0</b> <small>/ 258 g</small></span><span class="rk-bar"><em></em></span></li>
           </ul>
         </div>
         <div>
