@@ -29,6 +29,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400..800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Runs before the first paint: turns on the scroll effects and, once per visit, the intro.
+    (function (d) {
+      d.classList.add("js");
+      try {
+        if (!sessionStorage.getItem("mm-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) {
+          d.classList.add("has-intro");
+          sessionStorage.setItem("mm-intro", "1");
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
   <script src="config.js" defer></script>
   <script src="script.js" defer></script>
   <script src="fx.js" defer></script>
@@ -40,6 +52,23 @@
   -->
 </head>
 <body id="top">
+  <div class="intro" aria-hidden="true">
+    <svg class="intro-logo" viewBox="0 0 1024 1024">
+      <circle class="ir1" cx="512" cy="512" r="448" fill="none" stroke="#50C7AF" stroke-width="32"/>
+      <circle class="ir2" cx="512" cy="512" r="390" fill="none" stroke="#5F6164" stroke-width="12"/>
+      <rect class="pc" style="--k:0;--y:-1" x="287" y="339" width="52" height="346" fill="#F2F3F5"/>
+      <polygon class="pc" style="--k:1;--y:1" points="287,339 339,339 391,500 365,581" fill="#A4ABB4"/>
+      <polygon class="pc" style="--k:2;--y:-1" points="365,581 443,339 443,500 417,581" fill="#F2F3F5"/>
+      <rect class="pc" style="--k:3;--y:1" x="443" y="339" width="52" height="346" fill="#A4ABB4"/>
+      <rect class="pc" style="--k:4;--y:-1" x="529" y="339" width="52" height="346" fill="#50C7AF"/>
+      <polygon class="pc" style="--k:5;--y:1" points="529,339 581,339 633,500 607,581" fill="#317C6D"/>
+      <polygon class="pc" style="--k:6;--y:-1" points="607,581 685,339 685,500 659,581" fill="#50C7AF"/>
+      <rect class="pc" style="--k:7;--y:1" x="685" y="339" width="52" height="346" fill="#317C6D"/>
+    </svg>
+    <p class="intro-word">MicroMate</p>
+    <div class="intro-bar"><i></i></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-light" aria-hidden="true"></div>

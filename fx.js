@@ -4,7 +4,7 @@
   "use strict";
 
   const root = document.documentElement;
-  root.classList.add("js");
+  root.classList.add("js"); // also set by the inline script in <head>
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -28,6 +28,59 @@
     requestAnimationFrame(step);
   }
 
+  // ---------- Split headings into words (each rises in on its own) ----------
+  function splitWords(el) {
+    let n = 0;
+    const wrap = (node) => {
+      const w = document.createElement("span"); w.className = "w";
+      const wi = document.createElement("span"); wi.className = "wi"; wi.style.setProperty("--wi", n++);
+      wi.appendChild(node); w.appendChild(wi);
+      return w;
+    };
+    Array.from(el.childNodes).forEach((node) => {
+      if (node.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          frag.appendChild(/^\s+$/.test(part) ? document.createTextNode(part) : wrap(document.createTextNode(part)));
+        });
+        node.replaceWith(frag);
+      } else if (node.nodeType === 1 && node.tagName !== "BR") {
+        const holder = document.createElement("span");
+        node.replaceWith(holder);
+        holder.replaceWith(wrap(node));
+      }
+    });
+    el.classList.add("split");
+  }
+  $$("h1, .section-title").forEach(splitWords);
+  $$(".fit-chips span").forEach((chip, i) => chip.style.setProperty("--i", i));
+  $$(".faq details").forEach((d, i) => d.style.setProperty("--delay", i * 0.08 + "s"));
+
+  // ---------- Intro: tidy up once it has played ----------
+  const intro = $(".intro");
+  if (intro) {
+    if (root.classList.contains("has-intro")) {
+      setTimeout(() => intro.remove(), 2500);
+      setTimeout(() => root.classList.remove("has-intro"), 5000);
+    } else {
+      intro.remove();
+    }
+  }
+
+  // ---------- Scroll progress ----------
+  const bar = $(".progress i");
+  if (bar && !reduceMotion) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty("--sp", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
   // ---------- Reveal on scroll ----------
   const onShow = new Map();
   const io = new IntersectionObserver((entries) => {
@@ -39,7 +92,7 @@
       io.unobserve(entry.target);
     });
   }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach((el) => io.observe(el));
+  $$(".reveal, .section, .marquee, .hero").forEach((el) => io.observe(el));
 
   // ---------- Pointer light, hero parallax, card tilt ----------
   if (finePointer && !reduceMotion) {
