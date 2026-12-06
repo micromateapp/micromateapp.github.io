@@ -1,0 +1,29 @@
+/* Privacy, terms and support pages: plain reading pages in the site's colours. */
+:root {
+  --bg: #0B0C0E;
+  --surface: #1A1C1F;
+  --border: #2C3035;
+  --text: #F2F4F6;
+  --muted: #A1A9B2;
+  --teal: #4FC7AE;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font-body);
+}
+.page { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.top { display: flex; align-items: center; gap: .6rem; margin-bottom: 2rem; color: var(--text); text-decoration: none; font-weight: 700; }
+.top img { width: 2rem; height: 2rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+p, li { color: var(--text); }
+ul { padding-left: 1.25rem; }
+li + li { margin-top: .35rem; }
+.updated, .muted { color: var(--muted); font-size: .9rem; }
+a { color: var(--teal); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+nav.links { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .9rem; }
