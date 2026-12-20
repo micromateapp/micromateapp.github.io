@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open data · MicroMate</title>
+  <meta name="description" content="MicroMate's product list, made from Open Food Facts data, free to download under the Open Database Licence.">
+  <link rel="canonical" href="https://micromate.app/open-data/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../legal.css">
+</head>
+<body>
+  <main class="page">
+    <a class="top" href="../"><img src="../assets/logo.svg" alt="">MicroMate</a>
+    <h1>Open data</h1>
+    <p>Last updated 20 December 2026</p>
+
+    <div class="card">
+      <p>MicroMate's list of products contains information from <a href="https://world.openfoodfacts.org/">Open Food Facts</a>, which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence (ODbL) 1.0</a>. Individual entries are under the <a href="https://opendatacommons.org/licenses/dbcl/1-0/">Database Contents Licence</a>.</p>
+      <p><a href="micromate-products.csv" download>Download the product list (CSV, 1,439 products, 124 KB)</a></p>
+    </div>
+
+    <h2>What's in it</h2>
+    <p>One row for each product MicroMate knows ahead of time, with what came from Open Food Facts:</p>
+    <ul>
+      <li><strong>barcode</strong>, <strong>name</strong>, <strong>brand</strong> and <strong>serving</strong>, as Open Food Facts gave them.</li>
+      <li><strong>sold_by_volume</strong>: yes when the product is sold in millilitres or litres.</li>
+      <li>The nutrition panel per 100 g, or per 100 ml for products sold by volume: <strong>energy_kj_per_100</strong>, then <strong>protein</strong>, <strong>fat</strong>, <strong>carbohydrate</strong>, <strong>sugars</strong>, <strong>fibre</strong> and <strong>alcohol</strong> in grams. A blank means the label data didn't give it. Values are rounded to two decimal places.</li>
+      <li><strong>open_food_facts_scans</strong>: how many people scanned the product, as Open Food Facts counted them.</li>
+    </ul>
+
+    <h2>How the list was made</h2>
+    <ul>
+      <li>We started from the products scanned most in Australia in 2025 that had a nutrition panel on Open Food Facts.</li>
+      <li>We kept a product only when its panel added up, meaning its energy matched its protein, fat and carbohydrate.</li>
+      <li>Each product was then matched to everyday foods from Food Standards Australia New Zealand's food composition data, with amounts fitted to its panel. A product was kept only if the match came close to the panel.</li>
+      <li>In the app, names are shown without pack sizes. The file has the names as Open Food Facts gave them.</li>
+      <li>The matches aren't in this file. MicroMate's nutrient numbers come from the matched foods, not from the panel.</li>
+    </ul>
+
+    <h2>Using it</h2>
+    <p>You can copy, share and adapt the list under the ODbL. Credit Open Food Facts and MicroMate, and keep any database you make from it under the same licence. Product data can have mistakes, so check a product's own label before you rely on it.</p>
+    <p>Questions or corrections: <a href="mailto:micromate.app@gmail.com">micromate.app@gmail.com</a>. You can also correct a product on Open Food Facts itself.</p>
+
+    <nav class="links"><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms of use</a><a href="../support/">Support</a><a href="../">MicroMate home</a></nav>
+  </main>
+</body>
+</html>
